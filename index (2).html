@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>janimetamil07</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+<style>*{box-sizing:border-box;margin:0;padding:0}
+body{background:#14062e;color:#fff;font-family:Poppins,Arial,sans-serif}
+.shell{max-width:480px;margin:auto;min-height:100dvh;background:#0a0618;border-inline:1.5px solid #8b2cf5}
+main{padding:0 12px 96px}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid #ffe14d}
+img{display:block;width:100%;height:100%;object-fit:cover}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+header{display:grid;grid-template-columns:40px 1fr 40px;align-items:center;text-align:center;padding:14px 0 8px}
+header svg{width:26px;height:26px}
+.brand{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:italic 800 1.35rem Poppins,sans-serif;position:relative}
+.brand svg{fill:#a32bf0;stroke:#c35bff}
+.brand i{position:absolute;top:-13px;left:48%;font-size:.75rem;filter:hue-rotate(240deg)}
+b{color:#c13bff}
+header p{grid-column:1/-1;font-size:.72rem;font-weight:600;font-style:italic;color:#ffe81f;margin-top:-4px}
+.hero,.banner{position:relative;overflow:hidden;margin:0 -12px;background:linear-gradient(120deg,#0d0836,#2a1796 70%,#5b1fb0)}
+.hero{height:clamp(300px,82vw,370px);display:flex;align-items:flex-end;padding:14px}
+.hero>img,.banner>img{position:absolute;inset:0}
+.hero:after,.banner:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 45%,#0a0618)}
+.hero>div{position:relative;z-index:1;width:100%;text-shadow:0 2px 6px #000}
+h1{font-size:1.25rem;line-height:1.2}
+.hero h1 span{display:block;font-size:1.9rem;font-style:italic;font-weight:800}
+.hero p{font-size:.72rem;margin:6px 0 14px;max-width:62%}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:7px;padding:11px 8px;border:1.5px solid #8b2cf5;border-radius:99px;background:#0d0822cc;font-size:.78rem;font-weight:600;white-space:nowrap}
+.btn svg{width:17px;height:17px}
+.fill{background:linear-gradient(90deg,#b127ff,#6b16e6);box-shadow:0 0 12px #8b2cf580}
+.btn:disabled{opacity:.4}
+.dots{display:flex;justify-content:center;gap:9px;margin:6px 0 12px}
+.dots button{width:8px;height:8px;border-radius:9px;background:#6d6490}
+.dots .on{width:18px;background:#b127ff}
+.genres{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.genres button{padding:9px 0;border-radius:13px;background:#191233;border:1px solid #30235a;font-size:.62rem;font-weight:600}
+i{display:block;font-style:normal;font-size:1.4rem}
+.head{display:flex;justify-content:space-between;align-items:center;margin:16px 0 10px}
+h2{font-size:1rem;font-weight:700}
+.head a,.head button{padding:5px 12px;border-radius:99px;background:#2b0f66;border:1px solid #5a22c0;font-size:.68rem;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.card{position:relative;aspect-ratio:1/1.08;border-radius:12px;overflow:hidden;border:1px solid #5a2bb5;background:#21124a;text-align:left}
+.card span{position:absolute;inset:auto 0 0;padding:20px 7px 7px;background:linear-gradient(transparent,#000e)}
+.card strong,.card small{display:block;font-size:.66rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card small{color:#cfc6ee;padding-right:28px}
+.card em{position:absolute;right:6px;bottom:6px;width:26px;height:26px;border-radius:50%;background:#8b1ff0;border:1px solid #c98bff;display:grid;place-items:center;font:.6rem sans-serif}
+.card u{position:absolute;top:5px;left:5px;z-index:1;text-decoration:none;font-size:.68rem;font-weight:700;background:#000a;border-radius:99px;padding:1px 7px}
+nav{position:fixed;bottom:0;left:50%;translate:-50%;width:min(100%,480px);display:grid;grid-template-columns:repeat(5,1fr);background:#140c2e;border:1px solid #4b22a0;border-radius:18px 18px 0 0;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0;font-size:.6rem;font-weight:600;color:#b4a9da;border-radius:16px}
+nav .on{color:#fff;background:linear-gradient(#3a1690,#22105a);box-shadow:0 0 14px #8b2cf580}
+nav .on svg{fill:#fff}
+.banner{aspect-ratio:1/.86;display:flex;align-items:flex-end;padding:0 12px}
+.banner h1{position:relative;z-index:1;font-size:1.8rem;text-shadow:0 2px 8px #000}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:8px 0;font-size:.75rem;font-weight:600}
+.pill{padding:3px 10px;border-radius:99px;background:#3a2a10;border:1px solid #806020;color:#ffd84a}
+.tag{padding:2px 8px;border-radius:7px;background:#2c2350}
+.syn{font-size:.75rem;line-height:1.55;color:#e4defa}
+.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.link{display:block;margin-left:auto;color:#c13bff;font-size:.72rem;font-weight:600}
+.actions{margin-top:12px}
+.chips{display:flex;gap:9px;overflow-x:auto;margin-bottom:9px}
+.chips button{flex:1 0 auto;padding:8px 16px;border-radius:99px;background:#1d1540;font-size:.72rem;font-weight:600}
+.chips .on{background:linear-gradient(90deg,#b127ff,#6b16e6)}
+.ep{display:flex;gap:14px;padding:6px;margin-bottom:8px;border-radius:14px;background:#171033;align-items:center}
+.thumb{position:relative;width:52%;aspect-ratio:2.6/1.1;border-radius:10px;overflow:hidden;flex:none;background:#2d1a66;display:grid;place-items:center}
+.thumb img,.thumb .art{position:absolute;inset:0}
+.thumb button{position:relative;width:38px;height:38px;border-radius:50%;background:#0008;border:2px solid #fff}
+.ep strong{display:block;font-size:.8rem}.ep small{display:block;font-size:.68rem;color:#b9aede}.ep a{margin-right:10px}
+.login{margin-top:8px;border-radius:24px;overflow:hidden;border:1px solid #5a2bb5;background:#140d30}
+.sky{height:120px;background:radial-gradient(circle at 80% 38%,#f4eaff 0 24px,#a86bff55 25px 40px,transparent 62px),linear-gradient(160deg,#1b0b52,#6a1fc0);display:flex;flex-direction:column;justify-content:flex-end;padding:16px}
+.sky h3{font-size:1.25rem}.sky p{font-size:.7rem;color:#ddd2ff}
+.login form{padding:16px;display:grid;gap:11px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#0a0618;border-radius:99px;padding:4px}
+.seg button{padding:8px;border-radius:99px;font-size:.75rem;font-weight:600}
+.seg .on{background:#6b16e6}
+input,textarea,select{width:100%;padding:12px 14px;border-radius:13px;border:1px solid #34265f;background:#0d0822;font-size:.8rem}
+.panel{margin-top:12px;border-radius:18px;padding:14px;background:#140d30;border:1px solid #34265f;font-size:.78rem}
+.panel h3{margin-bottom:10px;font-size:.9rem}
+.panel>input,.panel>textarea,.panel>select{margin-bottom:9px}
+.panel .btn{display:inline-flex;padding-inline:16px;margin:0 6px 6px 0}
+.player{position:fixed;inset:0;z-index:20;background:#000;display:flex;flex-direction:column}
+.player>button{align-self:flex-end;padding:14px}
+.player video,.player iframe{flex:1;min-height:0;width:100%;border:0}
+.note{padding:20px;text-align:center;font-size:.8rem}
+nav{grid-template-columns:repeat(4,1fr)}
+.shade{position:fixed;inset:0;z-index:15;background:#0009}
+.drawer{width:min(75%,300px);height:100%;background:#140c2e;border-right:1.5px solid #8b2cf5;padding:20px 14px;display:flex;flex-direction:column;gap:12px}
+.drawer .btn{justify-content:flex-start;padding:13px 16px}
+.lang{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #2b2050}
+.lang small{color:#9d92c4}
+.today{position:absolute;top:12px;left:12px;z-index:2;padding:5px 12px;border-radius:99px;background:#8b1ff0;font-size:.72rem;font-weight:700}
+.letter{margin:14px 0 8px;color:#c13bff;font-weight:800}
+.mid{padding:2px 8px;border-radius:99px;border:1px solid #5a22c0;font-size:.6rem;color:#cfc6ee}
+.menurow{display:flex;justify-content:space-between;width:100%;margin-top:12px;padding:16px;border-radius:16px;background:#140d30;border:1px solid #34265f;font-weight:600;font-size:.85rem}
+nav{grid-template-columns:repeat(5,1fr);bottom:calc(8px + env(safe-area-inset-bottom,0px));width:min(calc(100% - 16px),460px);border-radius:99px;padding:5px}
+nav button{border-radius:99px;padding:9px 0 8px;white-space:nowrap}
+.grid.big{grid-template-columns:repeat(2,1fr);gap:12px}
+.big .card{aspect-ratio:3/4}.big .card strong{font-size:.8rem}
+.coins{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.coins div{padding:12px;border-radius:16px;background:#0d0822;border:1px solid #c0c8d8;text-align:center;font-size:.72rem}
+.coins div+div{border-color:#e0b43a}.coins strong{display:block;font-size:1.3rem}
+.player{overflow-y:auto;background:#0a0618;padding:0 12px 20px;max-width:480px;margin:auto}
+.screen.embed{aspect-ratio:16/9}
+.phead{display:flex;align-items:center;gap:10px;padding:12px 0;font-size:.85rem;font-weight:600;flex:none}
+.screen{position:relative;flex:none;aspect-ratio:16/10;background:#000;border-radius:18px;overflow:hidden;border:1.5px solid #8b2cf5;box-shadow:0 0 22px #8b2cf566;display:flex;flex-direction:column;justify-content:flex-end}
+.screen:fullscreen{border:0;border-radius:0;aspect-ratio:auto}
+.screen video,.screen iframe,.screen>.art{position:absolute;inset:0;width:100%;height:100%;border:0}
+.screen .big-play{position:absolute;top:42%;left:50%;translate:-50% -50%;width:58px;height:58px;border-radius:50%;background:#8b1ff0cc;border:2px solid #fff;z-index:2}
+.ctl{position:relative;z-index:2;display:flex;align-items:center;gap:2px;padding:0 6px 6px;background:linear-gradient(transparent,#000d);font-size:.7rem}
+.ctl button{padding:7px}.ctl .sp{flex:1}
+.seek{position:relative;z-index:2;width:calc(100% - 24px);margin:0 12px;padding:0;border:0;background:none;accent-color:#b127ff}
+.opts{position:absolute;right:8px;bottom:58px;z-index:3;max-height:65%;overflow:auto;background:#140c2eee;border:1px solid #5a2bb5;border-radius:14px;padding:6px;font-size:.75rem}
+.opts button{display:block;width:100%;text-align:left;padding:6px 14px;border-radius:9px}.opts .on{background:#6b16e6}
+.epbar{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:14px;padding:6px;border-radius:99px;background:#140d30;border:1px solid #4b22a0;flex:none}
+.epbar button{padding:10px;border-radius:99px;font-size:.72rem;font-weight:600}.epbar button:disabled{opacity:.35}
+.eplist{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.eplist button{padding:10px 0;border-radius:12px;background:#1d1540;font-size:.75rem}.eplist .on{background:#8b1ff0}
+.slider{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;margin:0 -12px;scrollbar-width:none}
+.slider::-webkit-scrollbar{display:none}
+.slider .hero{flex:0 0 100%;margin:0;scroll-snap-align:start}
+.ep{background:linear-gradient(100deg,#35137a,#1a0f3d 60%,#111b45);border:1px solid #7b3ff2;box-shadow:inset 4px 0 #e04bff;padding:8px 8px 8px 12px}
+.ep strong{color:#ffd84a}.ep small{color:#cfe4ff}
+.thumb button{background:linear-gradient(135deg,#ff3fb4,#8b1ff0)}
+.light,.light .shell{background:#f5f2ff;color:#1c1038}
+.light .panel,.light .login,.light .menurow,.light nav,.light .genres button,.light .epbar,.light .drawer,.light input,.light textarea,.light select,.light .chips button:not(.on),.light .seg{background:#fff;color:#1c1038;border-color:#c9b6f5}
+.light .hero,.light .card,.light .banner h1,.light .ep,.light .fill{color:#fff}
+.light .banner:after,.light .hero:after{background:linear-gradient(transparent 55%,#0008)}
+.light nav button{color:#5b4a8a}.light nav .on{color:#fff}.light .syn,.light .lang{color:#1c1038}.light header p{color:#8a5a00}
+.dash{background:#f1eefb;color:#2a1d52;margin:0 -12px;padding:10px 12px 20px;border-radius:22px}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:linear-gradient(135deg,#7b2ff7,#5418c9);color:#fff;padding:6px;border-radius:18px;margin-bottom:12px}
+.tabs button{font-size:.6rem;font-weight:600;padding:7px 0;border-radius:13px;color:#fff}.tabs .on{background:#fff;color:#5418c9}.tabs i{font-size:1.1rem}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#fff;border-radius:18px;padding:12px;border-bottom:5px solid var(--c);box-shadow:0 6px 16px #5418c91a}.stat strong{display:block;font-size:1.7rem;color:var(--c)}.stat small{font-weight:600}
+.box{background:#fff;border-radius:18px;padding:14px;margin-top:12px;box-shadow:0 6px 16px #5418c91a;font-size:.78rem}
+.box h3{font-size:.9rem;margin-bottom:10px}.box h3 u{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#7b2ff7;color:#fff;text-decoration:none;font-size:.75rem}
+.dash input,.dash textarea,.dash select{background:#f6f4ff;color:#2a1d52;border-color:#d8cdf7;margin-bottom:9px}
+.dash .lang{color:#2a1d52;border-color:#eae4fb}
+.dash .btn:not(.fill){background:#efe9ff;color:#4a17b0}.dash .fill{color:#fff}
+.wide{display:flex;width:100%;margin-top:10px}
+.bar{display:grid;grid-template-columns:1fr auto;margin-bottom:9px}.bar em{grid-column:1/-1;height:8px;border-radius:9px;background:linear-gradient(90deg,#7b2ff7,#e0479e)}.bar b{color:#5418c9}
+.split{display:flex;align-items:center;gap:18px;line-height:2}
+.donut{width:92px;height:92px;flex:none;border-radius:50%;background:conic-gradient(#7b2ff7 calc(var(--p)*1%),#ddd6f3 0);display:grid;place-items:center}.donut span{width:64px;height:64px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:700}
+summary{cursor:pointer;font-weight:600;margin:8px 0}
+/* premium black & white glass */
+body,.shell{background:radial-gradient(circle at 20% 0,#2b2b2e,transparent 45%),radial-gradient(circle at 90% 60%,#202023,transparent 45%),#050505 fixed;color:#f5f5f5}
+.shell{border-color:#ffffff26}
+b,header p,.letter,.link,.ep strong,.bar b,.stat strong,.brand{color:#fff}.ep small{color:#aaa}
+.brand svg{fill:#fff;stroke:#fff}.brand b{color:#9d9d9d}.brand i,i,.head h2,.phead{filter:grayscale(1)}
+.genres button,.ep,.panel,.box,.stat,.login,.menurow,nav,.epbar,.drawer,.coins div,.chips button,.head button,input,textarea,select,.btn,.pill,.tag,.seg{background:#ffffff0d;border:1px solid #ffffff24;color:#f5f5f5;box-shadow:inset 0 1px #ffffff1f}
+nav,.drawer{background:#141416d9;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+select option{background:#111;color:#fff}
+.fill,.chips .on,.seg .on,.card em,.today,.thumb button,.big-play,.screen .big-play{background:#f5f5f5;color:#0a0a0a;border-color:#fff;box-shadow:none}
+.fill svg{stroke:#0a0a0a}.btn:not(.fill),.dash .btn:not(.fill){background:#ffffff14;color:#fff}
+nav .on,.tabs .on{background:#f5f5f5;color:#0a0a0a;box-shadow:none}nav .on svg{fill:none;stroke:#0a0a0a}
+.hero,.banner,.sky,.card,.thumb{background:linear-gradient(145deg,#2c2c30,#0b0b0c)}
+.hero:after,.banner:after{background:linear-gradient(transparent 45%,#050505)}
+.card,.screen,.screen:fullscreen{border-color:#ffffff30;box-shadow:none}.ep{border-color:#ffffff24}.dots .on{background:#fff}
+.dash{background:transparent;color:#f5f5f5;padding:0;margin:0}
+.tabs{background:#ffffff0d;border:1px solid #ffffff24;grid-template-columns:repeat(4,1fr)}
+.dash input,.dash textarea,.dash select{background:#ffffff0d;color:#fff;border-color:#ffffff24}.dash .lang,.lang{color:#f5f5f5;border-color:#ffffff1f}
+.stat{border-bottom:2px solid #ffffff80}.box h3 u{background:#fff;color:#000}
+.dash .fill,.dash .wide.fill{color:#0a0a0a}.light .dash .fill,.light .fill{color:#fff}nav button{color:#a3a3a3}.light nav button{color:#555}.light nav .on{color:#fff}
+.bar em{background:linear-gradient(90deg,#fff,#666)}.donut{background:conic-gradient(#fff calc(var(--p)*1%),#333 0)}.donut span{background:#0b0b0c}
+.light,.light .shell{background:#f4f4f5;color:#0a0a0a}
+.light .genres button,.light .panel,.light .box,.light .stat,.light .login,.light .menurow,.light nav,.light .epbar,.light .drawer,.light input,.light textarea,.light select,.light .chips button:not(.on),.light .seg,.light .tabs,.light .btn:not(.fill){background:#fff;color:#0a0a0a;border-color:#00000024}
+.light b,.light .brand,.light .letter,.light .stat strong,.light .bar b,.light header p,.light .lang{color:#0a0a0a}.light .brand svg{fill:#000;stroke:#000}
+.light .fill,.light nav .on,.light .tabs .on,.light .chips .on{background:#0a0a0a;color:#fff}.light .fill svg,.light nav .on svg{stroke:#fff}
+.light .hero,.light .hero b,.light .card,.light .ep,.light .banner h1{color:#fff}.light .ep{background:#141416}
+</style></head>
+<body><div class="shell"><main id="m">Loading...</main><div id="p"></div></div>
+<script type="module">
+const paths = {
+  Home: 'M3 11l9-8 9 8v10h-6v-6H9v6H3z',
+  Categories: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
+  Watchlist: 'M12 21C-4 11 5-1 12 7c7-8 16 4 0 14z',
+  History: 'M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 2',
+  Dual: 'M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c-4 5-4 13 0 18M12 3c4 5 4 13 0 18',
+  Settings: 'M12 9a3 3 0 100 6 3 3 0 000-6zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2',
+  menu: 'M4 6h16M4 12h16M4 18h16', search: 'M11 4a7 7 0 100 14 7 7 0 000-14zM16 16l5 5',
+  back: 'M15 4l-8 8 8 8', share: 'M8 11l8-5M8 13l8 5M5 12h.1M18 5h.1M18 19h.1',
+  play: 'M7 4l13 8-13 8z', save: 'M6 3h12v18l-6-4-6 4z',
+};
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js';
+import { getFirestore, collection, doc, query, orderBy, onSnapshot, getDoc, getDocs, where, increment, setDoc, addDoc, updateDoc, deleteDoc, serverTimestamp, deleteField } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js';
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, sendPasswordResetEmail, updateProfile } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js';
+
+const app = initializeApp({ apiKey: 'AIzaSyAtLMhr01Ygm-_V454hFmd8KTU7u5c_uZU', authDomain: 'j-anime-eb254.firebaseapp.com', projectId: 'j-anime-eb254', appId: '1:841015415508:web:146ff811b267ed12d5e141' });
+const db = getFirestore(app), auth = getAuth(app);
+const $ = (id) => document.getElementById(id), m = $('m');
+const q = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const safe = (u) => (/^https:\/\//i.test(String(u || '').trim()) ? String(u).trim() : '');
+const load = (k) => { try { return JSON.parse(localStorage.getItem(k)) || []; } catch { return []; } };
+const keep = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+
+let L = [], site = {}, user = null, admin = false, coins = {}, loading = 'Loading…';
+let tab = 'Home', genre = '', cur = null, view = '', menu = false, searching = false, find = '', slide = 0, touched = 0, season = 0, isNew = false, msg = '';
+let W = load('jnm_watch'), H = load('jnm_history');
+let D = {}, sel = '', seasons = [''], add = {};
+
+const icon = (n) => `<svg viewBox="0 0 24 24"><path d="${paths[n]}"/></svg>`;
+const brand = `<span class="brand"><i>👑</i>${icon('play')}janime<b>tamil07</b></span>`;
+const eps = (a) => a.seasons.flatMap((s) => s.episodes || []);
+const img = (u) => (safe(u) ? `<img src="${q(safe(u))}" alt="">` : '');
+const card = (a) => `<button class="card" data-o="${q(a.id)}">${a.rating ? `<u>⭐ ${q(a.rating)}</u>` : ''}${img(a.thumb)}<span><strong>${q(a.title)}</strong><small>Ep. ${eps(a).length}</small></span><em>▶</em></button>`;
+const grid = (l, big) => (l.length ? `<div class="grid ${big ? 'big' : ''}">${l.map(card).join('')}</div>` : `<p class="note">${loading || 'Nothing here yet.'}</p>`);
+const head = (t, more) => `<div class="head"><h2>${t}</h2>${more ? '<button data-t="Categories">See All →</button>' : ''}</div>`;
+const found = () => L.filter((a) => String(a.title).toLowerCase().includes(find.toLowerCase()));
+const jp = (a) => a.language === 'Japanese + English';
+const dub = () => L.filter((a) => !jp(a));
+const today = () => L.filter((a) => new Date(a.createdAt).toDateString() === new Date().toDateString());
+
+let soc = { likes: 0, dislikes: 0, mine: 0, comments: [] }, adm = { users: [], reports: [], banned: [] }, typedComment = '';
+let cont = load('jnm_continue'); if (Array.isArray(cont)) cont = {};
+const seen = new Set();
+let light = !!load('jnm_light')[0];
+const need = () => { if (!user) throw new Error('Log in from Settings first'); };
+const docs = async (name, ...w) => (await getDocs(query(collection(db, name), ...w))).docs.map((x) => ({ ...x.data(), id: x.id }));
+async function social(id) {
+  const [r, c] = await Promise.all([docs('reactions', where('anime', '==', id)).catch(() => []), docs('comments', where('anime', '==', id)).catch(() => [])]);
+  if (id !== cur) return;
+  soc = { likes: r.filter((x) => x.value === 1).length, dislikes: r.filter((x) => x.value === -1).length, mine: r.find((x) => x.uid === user?.uid)?.value || 0, comments: c.sort((a, b) => b.at - a.at) };
+  draw();
+}
+async function dashboard() {
+  const [users, reports, banned] = await Promise.all([docs('profiles'), docs('reports'), docs('banned')]);
+  adm = { users, reports, banned: banned.map((x) => x.id) };
+}
+const socialUI = (a) => `<div class="chips"><button data-r="1" class="${soc.mine === 1 ? 'on' : ''}">👍 ${soc.likes}</button><button data-r="-1" class="${soc.mine === -1 ? 'on' : ''}">👎 ${soc.dislikes}</button><button data-rep="1">🚩 Report video</button></div>
+  <div class="panel"><h3>Comments (${soc.comments.length})</h3><input data-cm="1" maxlength="500" placeholder="Write a comment" value="${q(typedComment)}"><button class="btn" data-cs="1">Post</button>${soc.comments.map((c) => `<div class="lang"><span><b>${q(c.name)}</b><br>${q(c.text)}</span>${admin || c.uid === user?.uid ? `<button data-cd="${q(c.id)}">✕</button>` : ''}</div>`).join('')}</div>`;
+const continuing = () => H.map((id) => L.find((a) => a.id === id)).filter((a) => a && cont[a.id]).slice(0, 6);
+const pages = {
+  About: 'janimetamil07 is an anime streaming site. Videos play through the Rumble player.',
+  Contact: 'Reach us through Telegram Support in the menu (top left of Home).',
+  Privacy: 'Login uses your email through Google Firebase. Your name, comments, likes and reports are stored there; admins can see your email. Watchlist and history stay on this device. The Rumble player may collect data under Rumble’s own policy.',
+  Terms: 'Be respectful in comments. Do not copy or re-upload videos. Accounts that break these rules may be blocked. Rights holders can contact us to have content removed.',
+  Help: 'Video not playing? Check your internet and reload. Still broken? Use Report video on the anime page, or message Telegram Support.',
+};
+function extraView() {
+  if (pages[view]) return `<div class="panel"><h3>${view}</h3><p>${pages[view]}</p></div>`;
+  if (view === 'Notifications') return `<div class="panel"><h3>New arrivals</h3>${L.slice(0, 10).map((a) => `<div class="lang"><button data-o="${q(a.id)}">${q(a.title)}</button><small>${new Date(a.createdAt).toLocaleDateString()}</small></div>`).join('')}</div>`;
+  if (view === 'Coins') return coinsUI();
+  if (view === 'Profile') return `<div class="panel"><h3>My profile</h3>${user ? `<p>${q(user.email)}</p><input id="nm" maxlength="30" placeholder="Your name" value="${q(user.displayName)}"><button class="btn fill" data-nm="1">Save name</button><p>Watchlist: ${W.length} · Watched: ${H.length}</p>` : '<p>Log in from Settings first.</p>'}</div>`;
+  if (view === 'Dashboard' && admin) return dashUI();
+  return '';
+}
+
+const COST = 5, DAY = 86400000;
+const servers = () => Array.from({ length: 10 }, (_, i) => `s${i + 1}`).filter((n) => safe(site.servers?.[n]));
+const walletRef = () => doc(db, 'wallets', user.uid);
+const epKey = (a, e) => `e_${a.id}_${season}_${e.number}`.replace(/[^A-Za-z0-9_]/g, '_');
+const locked = (a, e) => !admin && servers().length > 0 && !coins.unlocked?.[epKey(a, e)];
+const waitMs = (n) => { const t = coins.last?.[n]; return t ? Math.max(0, (t.toMillis ? t.toMillis() : t) + DAY - Date.now()) : 0; };
+let claimN = new URLSearchParams(location.search).get('claim'), walletReady = false;
+async function claim(n) {
+  await updateDoc(walletRef(), { silver: increment(COST), [`last.${n}`]: serverTimestamp(), pending: deleteField() });
+}
+function tryClaim() {
+  if (!claimN || !user || !walletReady) return;
+  const n = `s${claimN}`; claimN = null; window.history.replaceState(null, '', location.pathname);
+  if (coins.pending?.n !== n) { msg = 'Start from the Coins page, then finish the link.'; draw(); return; }
+  run(() => claim(n), `You got ${COST} silver coins!`).catch(() => {});
+}
+async function startServer(n) {
+  const link = safe(site.servers[n]);
+  await setDoc(walletRef(), { pending: { n, at: serverTimestamp() } }, { merge: true });
+  location.assign(link);
+}
+const coinsUI = () => `<div class="panel"><h3>My coins</h3><div class="coins"><div>Silver<strong>${Number(coins.silver) || 0}</strong></div><div>Gold<strong>—</strong>Coming soon</div></div></div>
+  <div class="panel"><h3>Earn silver coins</h3><p>Finish a link to get ${COST} coins. Each server works once in 24 hours. 1 video = ${COST} coins.</p>${!user ? '<p>Log in first.</p>' : servers().map((n) => { const w = waitMs(n); return `<div class="lang"><span>Server ${n.slice(1)}</span>${w ? `<small>Again in ${Math.ceil(w / 3600000)}h</small>` : `<button class="btn" data-srv="${n}">Get +${COST}</button>`}</div>`; }).join('') || '<p>No servers yet.</p>'}</div>`;
+function lockUI(a, e, i) {
+  const have = Number(coins.silver) || 0;
+  $('p').innerHTML = `<div class="player"><div class="phead"><button data-c="1">${icon('back')}</button><span>${q(a.title)} · Episode ${q(e.number)}</span></div><div class="panel"><h3>🔒 Unlock this video</h3><p>Cost: ${COST} silver. You have ${user ? have : 0}.</p>${!user ? '<p>Log in from Settings to watch.</p><button class="btn fill" data-go="Coins">Log in</button>' : have >= COST ? `<button class="btn fill" data-un="${i}">Unlock for ${COST} coins</button>` : '<button class="btn fill" data-go="Coins">Earn coins</button>'}</div></div>`;
+}
+const isMovie = (a) => a.type === 'Movie', isWeb = (a) => a.type === 'Web Series';
+const extraTypes = (l) => [['Movies', l.filter(isMovie)], ['Web Series', l.filter(isWeb)]].map(([t, x]) => (x.length ? head(t) + grid(x, true) : (t === 'Movies' ? head(t) + '<p class="note">Movies coming soon.</p>' : ''))).join('');
+
+function home() {
+  const t = today(), slides = (t.length ? t : L).slice(0, 4);
+  if (slide >= slides.length) slide = 0;
+  return `<div class="slider" id="sl">${slides.map((x, i) => `<section class="hero">${img((i === 0 && site.hero) || x.thumb)}<span class="today">${t.length ? "Today's Anime" : 'Latest Anime'}</span><div><h1>${q(x.title)}</h1><br><div class="row"><button class="btn fill" data-o="${q(x.id)}">${icon('play')}Start Watching</button></div></div></section>`).join('')}</div>
+  <div class="dots">${slides.map((_, i) => `<button data-s="${i}" class="${i === slide ? 'on' : ''}"></button>`).join('')}</div>
+  <div class="genres">${(site.categories ? [...String(site.categories).split(',').map((x) => x.trim()).filter(Boolean).slice(0, 4).map((x) => ['🎞', q(x)]), ['🎬', 'More']] : [['👹', 'Action'], ['👒', 'Adventure'], ['🪄', 'Fantasy'], ['💗', 'Romance'], ['🎬', 'More']]).map(([e, g]) => `<button data-g="${g}"><i>${e}</i>${g}</button>`).join('')}</div>
+  ${continuing().length ? head('⏯ Continue Watching') + `<div class="grid">${continuing().map((a) => `<button class="card" data-cw="${q(a.id)}">${img(a.thumb)}<span><strong>${q(a.title)}</strong><small>Ep. ${q(cont[a.id].n)}</small></span><em>▶</em></button>`).join('')}</div>` : ''}
+  ${head('🆕 Recently Added', 1)}${grid(L.slice(0, 3))}
+  ${safe(site.banner) ? `<a href="${q(safe(site.bannerLink))}" target="_blank" rel="noopener">${img(site.banner)}</a>` : ''}
+  ${head('🔥 Trending Anime', 1)}${grid([...L].sort((x, y) => (y.views || 0) - (x.views || 0)).slice(0, 3))}
+  ${L.some(jp) ? `<div class="head"><h2>Japanese Anime</h2><button data-t="Dual">See All →</button></div>${grid(L.filter(jp).slice(0, 3))}` : ''}
+  ${head('Tamil Dub Anime', 1)}${grid(dub().slice(0, 3))}`;
+}
+
+function allList() {
+  const l = dub().filter((a) => genre || (!isMovie(a) && !isWeb(a))).filter((a) => !genre || String(a.genre).toLowerCase().includes(genre.toLowerCase())).sort((a, b) => String(a.title).localeCompare(b.title));
+  const first = (a) => String(a.title || '#')[0].toUpperCase();
+  return head(q(genre || 'All Anime (Tamil Dub)')) + (l.length ? [...new Set(l.map(first))].map((c) => `<h3 class="letter">${q(c)}</h3>${grid(l.filter((a) => first(a) === c), true)}`).join('') : grid(l)) + (genre ? '' : extraTypes(dub()));
+}
+
+function detail(a) {
+  const s = a.seasons[season] || { episodes: [] };
+  return `<header><button data-t="Home">${icon('back')}</button>${brand}<button data-sh="1">${icon('share')}</button></header>
+  <section class="banner">${img(a.thumb)}<h1>${q(a.title)}</h1></section>
+  <div class="meta">${a.rating ? `<span class="pill">⭐ ${q(a.rating)}/10</span>` : ''}<b>${q(a.genre || 'Anime')}</b></div>
+  <div class="meta"><span>📺 Ep. ${eps(a).length}</span>${a.duration ? `<span>🕘 ${q(a.duration)}</span>` : ''}<span class="tag">HD</span></div>
+  <p class="syn">${q(a.synopsis)}</p>
+  <div class="row actions"><button class="btn fill" data-p="0">${icon('play')}Watch Now</button><button class="btn" data-w="1">${icon('save')}${W.includes(a.id) ? 'In Watchlist' : 'Add to Watchlist'}</button></div>
+  ${head('🎬 Episodes')}${a.seasons.length > 1 ? `<div class="chips">${a.seasons.map((x, i) => `<button data-se="${i}" class="${i === season ? 'on' : ''}">${q(x.name || 'Season ' + (i + 1))}</button>`).join('')}</div>` : ''}
+  ${playable(a).map((e, i) => `<div class="ep"><div class="thumb">${img(e.thumb || a.thumb)}<button data-p="${i}">▶</button></div><div><strong>Episode ${q(e.number)}</strong><small>${q(e.label)}</small></div></div>`).join('') || '<p class="note">Coming soon</p>'}
+  ${socialUI(a)}
+  ${head('⭐ You May Also Like')}${grid(L.filter((x) => x !== a).slice(0, 3))}`;
+}
+const playable = (a) => (a.seasons[season]?.episodes || []).filter((e) => safe(e.watchLink));
+
+function player(i, list) {
+  const a = L.find((x) => x.id === cur); if (!a) return;
+  const l = playable(a), e = l[i]; if (!e) return;
+  if (locked(a, e)) return lockUI(a, e, i);
+  const u = safe(e.watchLink);
+  $('p').innerHTML = `<div class="player"><div class="phead"><button data-c="1">${icon('back')}</button><span>${q(a.title)} · Episode ${q(e.number)}</span></div>
+  <div class="screen embed">${/\.(mp4|webm)(\?|$)/i.test(u) ? `<video src="${q(u)}" controls autoplay playsinline></video>` : `<iframe src="${q(u)}" sandbox="allow-scripts allow-same-origin allow-presentation" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`}</div>
+  <div class="epbar"><button data-p="${i - 1}" ${i === 0 ? 'disabled' : ''}>⏮ Previous</button><button data-el="${i}">☰ Episodes</button><button data-p="${i + 1}" ${i === l.length - 1 ? 'disabled' : ''}>Next ⏭</button></div>
+  ${list ? `<div class="eplist">${l.map((x, j) => `<button data-p="${j}" class="${j === i ? 'on' : ''}">Ep ${q(x.number)}</button>`).join('')}</div>` : ''}</div>`;
+  cont[a.id] = { n: e.number, season, i }; keep('jnm_continue', cont);
+  if (!seen.has(a.id)) { seen.add(a.id); updateDoc(doc(db, 'anime', a.id), { views: increment(1) }).catch(() => {}); }
+  H = [a.id, ...H.filter((x) => x !== a.id)].slice(0, 30); keep('jnm_history', H);
+}
+
+const field = (k, p, o = 'D') => `<input data-f="${k}" data-src="${o}" placeholder="${p}" value="${q(({ D, site, add })[o][k])}">`;
+const option = (v, c, t) => `<option value="${q(v)}" ${v === c ? 'selected' : ''}>${q(t ?? v)}</option>`;
+const toText = (l = []) => l.map((e) => [e.number, e.label, e.watchLink, e.directLink || e.downloadLink, e.telegramLink, e.thumb].map((v) => v || '').join(' | ')).join('\n');
+const embed = (s) => String(s).match(/https:\/\/(www\.)?rumble\.com\/embed\/[^"'\s<>]+/i)?.[0];
+const toEps = (t) => t.split('\n').filter((x) => x.trim()).map((x) => { const [n, label, w, d, tg, th] = x.split('|').map((v) => v.trim()); return { number: Number(n) || n, label: label || '', watchLink: embed(w) || safe(w), directLink: safe(d), telegramLink: safe(tg), thumb: safe(th) }; });
+
+let atab = 'Overview';
+function dashUI() {
+  const views = L.reduce((n, a) => n + (a.views || 0), 0), total = L.reduce((n, a) => n + eps(a).length, 0);
+  const top = [...L].sort((a, b) => (b.views || 0) - (a.views || 0)).slice(0, 5), max = Math.max(1, ...top.map((a) => a.views || 0));
+  const pct = L.length ? Math.round(dub().length / L.length * 100) : 0;
+  const stat = (c, i, n, t) => `<div class="stat" style="--c:${c}"><i>${i}</i><strong>${n}</strong><small>${t}</small></div>`;
+  const body = {
+    Overview: () => `<div class="stats">${stat('#8b3cf0', '🎬', L.length, 'Anime')}${stat('#e0479e', '▶️', total, 'Episodes')}${stat('#2f86f6', '👁', views, 'Views')}${stat('#12a594', '👥', adm.users.length, 'Users')}</div>
+      <button class="btn fill wide" data-at="Add / Edit">➕ Add new anime or episode</button>
+      <div class="box"><h3>Most watched</h3>${top.map((a) => `<div class="bar"><span>${q(a.title)}</span><b>${a.views || 0}</b><em style="width:${(a.views || 0) / max * 100}%"></em></div>`).join('') || '<p>No anime yet.</p>'}</div>
+      <div class="box split"><div class="donut" style="--p:${pct}"><span>${pct}%</span></div><p>🟣 Tamil Dub: ${dub().length}<br>⚪ Japanese + English: ${L.length - dub().length}</p></div>`,
+    'Add / Edit': () => adminUI(),
+    Reports: () => `<div class="box"><h3>Video problems (${adm.reports.length})</h3>${adm.reports.map((r) => `<div class="lang"><span>${q(r.title)}</span><button data-rd="${q(r.id)}">✅ Fixed</button></div>`).join('') || '<p>No reports. All good.</p>'}</div>`,
+    Users: () => `<div class="box"><h3>Users (${adm.users.length})</h3>${adm.users.map((u) => `<div class="lang"><span>${q(u.name || u.email)}</span><button data-bn="${q(u.id)}">${adm.banned.includes(u.id) ? 'Unblock' : 'Block'}</button></div>`).join('') || '<p>No users yet.</p>'}</div>`,
+    Site: () => siteUI(),
+    More: () => moreRows(),
+    Coins: () => `<div class="box"><h3>Shortener links (10 servers)</h3><p>In your shortener, create a link whose destination is the address shown under each server. Paste the short link in the box. Only filled servers are shown to users. All empty = videos are free.</p>${Array.from({ length: 10 }, (_, i) => `<p><b>Server ${i + 1}</b><br><small>${q(location.origin + location.pathname)}?claim=${i + 1}</small></p><input data-srvin="s${i + 1}" placeholder="Short link (https)" value="${q(site.servers?.['s' + (i + 1)])}">`).join('')}<button class="btn fill wide" data-ss="1">Save servers</button></div>`,
+  };
+  return `<div class="dash"><div class="tabs">${[['Overview', '📊'], ['Add / Edit', '➕'], ['Coins', '🪙'], ['Reports', '🚩'], ['Users', '👥'], ['Site', '⚙️'], ['More', '☰']].map(([t, i]) => `<button data-at="${t}" class="${atab === t ? 'on' : ''}"><i>${i}</i>${t}</button>`).join('')}</div>${body[atab]()}</div>`;
+}
+
+function adminUI() {
+  return `<div class="box"><h3><u>1</u> Choose anime</h3><select data-pick="1">${option('', sel, '+ Add new anime')}${L.map((a) => option(a.id, sel, a.title)).join('')}</select></div><div class="box"><h3><u>2</u> Anime details</h3>${field('title', 'Title')}<select data-f="type" data-src="D">${['Series', 'Movie', 'Web Series'].map((v) => option(v, D.type)).join('')}</select><select data-f="language" data-src="D">${option('Tamil Dub', D.language || 'Tamil Dub')}${option('Japanese + English', D.language)}</select><button class="btn" data-af="1">Auto-fill poster and details</button>${field('genre', 'Genre')}${field('rating', 'Rating')}${field('duration', 'Duration')}${field('thumb', 'Thumbnail URL')}
+  <textarea data-f="synopsis" data-src="D" rows="3" placeholder="Synopsis">${q(D.synopsis)}</textarea>
+  </div><div class="box"><h3><u>3</u> Add video</h3>${field('link', 'Rumble embed code', 'add')}${field('name', 'Episode title', 'add')}<button class="btn" data-ra="1">Add episode</button>
+  <details><summary>Edit episode list (advanced)</summary><p>number | title | link | download | telegram | thumbnail</p>${seasons.map((t, i) => `<textarea data-season="${i}" rows="4" placeholder="Season ${i + 1}">${q(t)}</textarea>`).join('')}
+  <button class="btn" data-as="1">Add season</button></details></div><div class="box"><h3><u>4</u> Save</h3><button class="btn fill wide" data-sv="1">💾 Save</button>${sel ? '<button class="btn wide" data-del="1">🗑 Delete this anime</button>' : ''}</div>`;
+}
+function siteUI() {
+  return `<div class="box"><h3>Site settings</h3>${field('hero', 'Home banner image URL', 'site')}${field('telegram', 'Telegram channel link', 'site')}${field('support', 'Telegram support link', 'site')}${field('banner', 'Ad banner image URL', 'site')}${field('bannerLink', 'Ad banner link', 'site')}${field('categories', 'Home categories, e.g. Action, Comedy', 'site')}<button class="btn fill" data-ss="1">Save settings</button><button class="btn" data-ex="1">Export data</button></div>`;
+}
+
+function settings() {
+  const back = `<button class="menurow" data-v="${admin && view !== 'Dashboard' ? 'Dashboard' : ''}">‹ Back</button>`;
+  const x = extraView(); if (x) return back + x;
+  if (view === 'History') return `${back}<div class="panel"><h3>History</h3>${grid(H.map((id) => L.find((a) => a.id === id)).filter(Boolean))}<br><button class="btn" data-ch="1">Clear history</button></div>`;
+  if (view === 'Language') return `${back}<div class="panel"><h3>Language</h3><div class="lang"><span>English</span><b>✓</b></div>${['Tamil', 'Hindi', 'Japanese'].map((l) => `<div class="lang"><span>${l}</span><small>Coming soon</small></div>`).join('')}</div>`;
+  const account = user
+    ? `<div class="panel"><h3>${q(user.email)}${admin ? ' (Admin)' : ''}</h3><p>Your ID: ${q(user.uid)}</p><button class="btn" data-rp="1">Change password</button><button class="btn" data-lo="1">Log out</button></div>
+      ${admin ? '' : coinsUI()}`
+    : `<div class="login"><div class="sky"><h3>${isNew ? 'Join the crew' : 'Welcome back'}</h3></div><form><div class="seg"><button type="button" data-n="" class="${isNew ? '' : 'on'}">Log in</button><button type="button" data-n="1" class="${isNew ? 'on' : ''}">Sign up</button></div><input id="le" type="email" placeholder="Email" value="${q(add.email)}"><input id="lp" type="password" placeholder="Password"><button class="btn fill" data-l="1">${isNew ? 'Create account' : 'Log in'}</button></form></div>`;
+  if (admin) return account + '<button class="btn fill wide" data-v="Dashboard">Open Admin Dashboard</button>';
+  return account + moreRows();
+}
+const moreRows = () => ['Profile', 'Notifications', 'History', 'Language', ...Object.keys(pages)].map((v) => `<button class="menurow" data-v="${v}">${v}<span>›</span></button>`).join('') + `<button class="menurow" data-lm="1">${light ? 'Dark mode' : 'Light mode'}<span>${light ? '🌙' : '☀️'}</span></button>`;
+
+function draw() {
+  const a = L.find((x) => x.id === cur);
+  let h;
+  if (a) h = detail(a);
+  else {
+    h = `<header><button data-m="1">${icon('menu')}</button>${brand}<button data-sr="1">${icon('search')}</button><p>Watch • Enjoy • Explore</p></header>`;
+    if (searching) h += `<input id="find" type="search" placeholder="Search anime" value="${q(find)}"><div id="res">${find ? grid(found(), true) : ''}</div>`;
+    else h += tab === 'Home' ? home() : tab === 'Categories' ? allList() : tab === 'Dual' ? head('Japanese + English') + grid(L.filter((a) => jp(a) && !isMovie(a) && !isWeb(a)), true) + extraTypes(L.filter(jp)) : tab === 'Watchlist' ? head(tab) + grid(L.filter((x) => W.includes(x.id)), true) : head(tab) + settings();
+    h += `<nav>${['Home', 'Categories', 'Dual', 'Watchlist', 'Settings'].map((t) => `<button data-t="${t}" class="${t === tab ? 'on' : ''}">${icon(t)}${t === 'Categories' ? 'All Anime' : t === 'Dual' ? 'JP + EN' : t}</button>`).join('')}</nav>`;
+  }
+  if (msg) h += `<p class="note" role="status">${q(msg)}</p>`;
+  if (menu) h += `<div class="shade"><aside class="drawer"><h2>Menu</h2>${[['💬 Telegram Support', site.support], ['📢 Join Telegram Channel', site.telegram]].map(([t, u]) => (safe(u) ? `<a class="btn" href="${q(safe(u))}" target="_blank" rel="noopener">${t}</a>` : `<button class="btn" disabled>${t} (soon)</button>`)).join('')}<button class="btn" data-m="">Close</button></aside></div>`;
+  m.innerHTML = h;
+  const sl = $('sl');
+  if (sl) {
+    sl.scrollLeft = slide * sl.clientWidth;
+    sl.onscroll = () => { slide = Math.round(sl.scrollLeft / sl.clientWidth); document.querySelectorAll('.dots button').forEach((x, i) => x.classList.toggle('on', i === slide)); };
+    sl.ontouchstart = sl.onpointerdown = () => { touched = Date.now(); };
+  }
+}
+
+const run = async (fn, ok) => { try { await fn(); msg = ok || ''; } catch (e) { msg = e.code || e.message || 'Something went wrong'; } draw(); if (msg) alert(msg); msg = ''; draw(); };
+const pick = (id) => { sel = id; const a = L.find((x) => x.id === id); D = a ? { ...a } : {}; seasons = a?.seasons.length ? a.seasons.map((s) => toText(s.episodes)) : ['']; };
+async function autofill() {
+  const r = await fetch('https://graphql.anilist.co', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ query: 'query($s:String){Media(search:$s,type:ANIME,isAdult:false){coverImage{extraLarge} description(asHtml:false) averageScore duration genres}}', variables: { s: D.title } }) });
+  const x = (await r.json()).data?.Media;
+  if (!x) throw new Error('No match found. Check the title.');
+  D.thumb ||= x.coverImage.extraLarge; D.synopsis ||= (x.description || '').replace(/<[^>]*>/g, '');
+  D.rating ||= x.averageScore ? (x.averageScore / 10).toFixed(1) : ''; D.duration ||= x.duration ? `${x.duration} min` : ''; D.genre ||= x.genres.join(', ');
+}
+async function save() {
+  if (!D.title?.trim()) throw new Error('Title is required');
+  if (!D.thumb) await autofill().catch(() => {});
+  const data = { type: D.type || 'Series', language: D.language || 'Tamil Dub', title: D.title.trim(), genre: D.genre || '', rating: D.rating || '', duration: D.duration || '', thumb: safe(D.thumb), synopsis: D.synopsis || '', seasons: JSON.stringify(seasons.map((t, i) => ({ name: D.seasons?.[i]?.name || `Season ${i + 1}`, episodes: toEps(t) }))) };
+  if (sel) await updateDoc(doc(db, 'anime', sel), data);
+  else await addDoc(collection(db, 'anime'), { ...data, views: 0, likes: 0, createdAt: Date.now() });
+  pick('');
+}
+
+document.addEventListener('click', (ev) => {
+  const b = ev.target.closest('button'); if (!b) return;
+  if (b.closest('form')) ev.preventDefault();
+  const d = b.dataset, a = L.find((x) => x.id === cur);
+  if (d.srv) return void startServer(d.srv).catch(() => alert('Could not start. Publish the new Firebase rules.'));
+  if (d.un !== undefined) { const e = playable(a)[+d.un]; return void updateDoc(walletRef(), { silver: increment(-COST), [`unlocked.${epKey(a, e)}`]: true }).then(() => { coins = { ...coins, unlocked: { ...coins.unlocked, [epKey(a, e)]: true } }; player(+d.un); }).catch(() => alert('Could not unlock. Publish the new Firebase rules.')); }
+  if (d.go) { $('p').innerHTML = ''; cur = null; tab = 'Settings'; view = user ? 'Coins' : ''; atab = 'More'; searching = false; scrollTo(0, 0); return draw(); }
+  if (d.c) return void ($('p').innerHTML = '');
+  if (d.p !== undefined) return player(+d.p);
+  if (d.el !== undefined) return player(+d.el, !$('p').querySelector('.eplist'));
+  if (d.l) { const e = $('le').value, p = $('lp').value; add.email = e; return void run(() => (isNew ? createUserWithEmailAndPassword : signInWithEmailAndPassword)(auth, e, p), 'Signed in'); }
+  if (d.lo) return void run(() => signOut(auth), 'Signed out');
+  if (d.rp) return void run(() => sendPasswordResetEmail(auth, user.email), 'Reset email sent');
+  if (d.sv) return void run(save, 'Saved');
+  if (d.af) return void run(async () => { if (!D.title) throw new Error('Enter a title first'); await autofill(); }, 'Details filled. Press Save.');
+  if (d.del) return void (confirm('Delete this anime?') && run(async () => { await deleteDoc(doc(db, 'anime', sel)); pick(''); }, 'Deleted'));
+  if (d.ss) return void run(() => setDoc(doc(db, 'settings', 'public'), { hero: safe(site.hero), telegram: safe(site.telegram), support: safe(site.support), banner: safe(site.banner), bannerLink: safe(site.bannerLink), categories: site.categories || '', servers: Object.fromEntries(Object.entries(site.servers || {}).map(([k, v]) => [k, safe(v)])) }), 'Settings saved');
+  if (d.ex) { const x = document.createElement('a'); x.href = URL.createObjectURL(new Blob([JSON.stringify(L)])); x.download = 'janime-backup.json'; return x.click(); }
+  if (d.ra) { const src = embed(add.link); if (!src) return alert('Paste the Rumble EMBED code'); const i = seasons.length - 1; const n = toEps(seasons[i]).length + 1; seasons[i] = [seasons[i].trim(), [n, String(add.name || '').replaceAll('|', '-'), src].join(' | ')].filter(Boolean).join('\n'); add.link = add.name = ''; }
+  if (d.as) seasons.push('');
+  if (d.at) atab = d.at;
+  if (d.r) return void run(async () => { need(); const ref = doc(db, 'reactions', `${cur}_${user.uid}`); if (soc.mine === +d.r) await deleteDoc(ref); else await setDoc(ref, { anime: cur, uid: user.uid, value: +d.r }); await social(cur); });
+  if (d.rep) return void run(async () => { need(); await addDoc(collection(db, 'reports'), { anime: cur, title: String(a.title), uid: user.uid, at: Date.now() }); }, 'Report sent. Thank you.');
+  if (d.cs) return void run(async () => { need(); const text = typedComment.trim(); if (!text) return; await addDoc(collection(db, 'comments'), { anime: cur, uid: user.uid, name: user.displayName || 'Member', text, at: Date.now() }); typedComment = ''; await social(cur); });
+  if (d.cd) return void run(async () => { await deleteDoc(doc(db, 'comments', d.cd)); await social(cur); });
+  if (d.nm) { const name = $('nm').value.trim(); return void run(async () => { await updateProfile(auth.currentUser, { displayName: name }); await setDoc(doc(db, 'profiles', user.uid), { name }, { merge: true }); }, 'Saved'); }
+  if (d.rd) return void run(async () => { await deleteDoc(doc(db, 'reports', d.rd)); await dashboard(); });
+  if (d.bn) return void run(async () => { const ref = doc(db, 'banned', d.bn); if (adm.banned.includes(d.bn)) await deleteDoc(ref); else await setDoc(ref, { at: Date.now() }); await dashboard(); });
+  if (d.lm) { light = !light; keep('jnm_light', light ? [1] : []); document.body.classList.toggle('light', light); }
+  if (d.cw) { cur = d.cw; season = cont[cur].season || 0; social(cur); draw(); return player(cont[cur].i || 0); }
+  if (d.o) { cur = d.o; season = 0; typedComment = ''; soc = { likes: 0, dislikes: 0, mine: 0, comments: [] }; social(cur); scrollTo(0, 0); }
+  if (d.v === 'Dashboard') dashboard().then(draw).catch(() => {});
+  if (d.t) { tab = d.t; cur = null; genre = view = find = ''; searching = false; }
+  if (d.g) { genre = d.g === 'More' ? '' : d.g; tab = 'Categories'; }
+  if (d.s) { touched = Date.now(); const sl = $('sl'); return void sl.scrollTo({ left: +d.s * sl.clientWidth, behavior: 'smooth' }); }
+  if (d.se) season = +d.se;
+  if (d.v !== undefined) { view = d.v; scrollTo(0, 0); }
+  if (d.m !== undefined) menu = !!d.m;
+  if (d.n !== undefined) isNew = !!d.n;
+  if (d.sr) { searching = !searching; find = ''; }
+  if (d.w && a) { W = W.includes(a.id) ? W.filter((x) => x !== a.id) : [...W, a.id]; keep('jnm_watch', W); }
+  if (d.ch) { H = []; keep('jnm_history', H); }
+  if (d.sh) return void (navigator.share ? navigator.share({ title: a?.title, url: location.href }).catch(() => {}) : navigator.clipboard?.writeText(location.href));
+  draw();
+});
+m.addEventListener('input', (e) => {
+  const t = e.target;
+  if (t.dataset.f) ({ D, site, add })[t.dataset.src][t.dataset.f] = t.value;
+  if (t.dataset.season) seasons[+t.dataset.season] = t.value;
+  if (t.dataset.srvin) site.servers = { ...site.servers, [t.dataset.srvin]: t.value };
+  if (t.dataset.cm) typedComment = t.value;
+  if (t.id === 'find') { find = t.value; $('res').innerHTML = find ? grid(found(), true) : ''; }
+});
+m.addEventListener('change', (e) => { if (e.target.dataset.pick) { pick(e.target.value); draw(); } });
+
+const busy = () => ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName);
+const redraw = () => { if (!busy()) draw(); };
+onSnapshot(query(collection(db, 'anime'), orderBy('createdAt', 'desc')), (s) => {
+  L = s.docs.map((x) => { const a = { ...x.data(), id: x.id }; if (typeof a.seasons === 'string') { try { a.seasons = JSON.parse(a.seasons); } catch { a.seasons = []; } } if (!Array.isArray(a.seasons)) a.seasons = []; return a; });
+  loading = ''; redraw();
+}, () => { loading = 'Could not load data. Check the Firestore rules.'; redraw(); });
+onSnapshot(doc(db, 'settings', 'public'), (s) => { site = s.data() || {}; redraw(); }, () => {});
+let stopWallet = null;
+onAuthStateChanged(auth, async (u) => {
+  user = u; admin = false; coins = {}; walletReady = false; stopWallet?.(); stopWallet = null;
+  if (u) {
+    admin = (await getDoc(doc(db, 'admins', u.uid)).catch(() => null))?.exists() || false;
+    await setDoc(doc(db, 'profiles', u.uid), { email: u.email }, { merge: true }).catch(() => {});
+    stopWallet = onSnapshot(walletRef(), (w) => { coins = w.data() || {}; walletReady = true; tryClaim(); if (!busy()) draw(); }, () => {});
+  }
+  draw();
+});
+setInterval(() => {
+  const sl = $('sl');
+  if (!sl || menu || Date.now() - touched < 8000 || sl.children.length < 2) return;
+  sl.scrollTo({ left: ((slide + 1) % sl.children.length) * sl.clientWidth, behavior: 'smooth' });
+}, 5000);
+document.body.classList.toggle('light', light);
+draw();
+</script></body></html>
